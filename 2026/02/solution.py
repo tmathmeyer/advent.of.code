@@ -28,8 +28,8 @@ for line in af.lines():
       ls += 6 * (x - 1)
       f = c
 
-  print(ls)
-  #print(s)
+  print(f'max => {ls}')
+  print(f'ordered => {s}')
 
 
 
