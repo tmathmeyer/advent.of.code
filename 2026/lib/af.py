@@ -29,3 +29,12 @@ def lines():
   with open(file, 'r') as f:
     for line in f.readlines():
       yield line.strip()
+
+
+def grid():
+  return [list(l) for l in lines()]
+
+
+def pg(g):
+  for r in g:
+    print(''.join(r))
