@@ -26,11 +26,18 @@ def split(s, n):
 
 
 tl = 0
+longline = ''
 for line in af.lines():
+  longline += line
   for i in range(1, len(line)+1):
     if v := collapse(split(line, i)):
-      print(f'{line} ==> {v}  ({len(v)})')
+      #print(f'{line} ==> {v}  ({len(v)})')
       tl += len(v)
       break
 
-print(tl)
+for i in range(1, len(longline)+1):
+  if v := collapse(split(longline, i)):
+    print(f'{longline} ==> {v}  ({len(v)})')
+    break
+
+print(f'as separate barcodes, sum = {tl}')
