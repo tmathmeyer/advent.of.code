@@ -41,6 +41,9 @@ def parse_line(sys, line):
 def solve(sys, var):
   x = sys.value(f'{var}.x')
   y = sys.value(f'{var}.y')
+  if not x or not y:
+    print(f'{var} Not Found!')
+    return
   print(f'{var} = {x.num},{y.num}')
 
 
