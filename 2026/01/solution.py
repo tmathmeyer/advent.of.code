@@ -1,8 +1,8 @@
-from lib import af
+from lib import inputs
 import math
 
 n = [(0, 0)] * 1000
-for line in af.lines():
+for line in inputs.lines():
   n[int(line)] = (n[int(line)][0]+1, int(line))
 n = [(a,b) for (a,b) in n if a != 0]
 n = sorted(n, key=lambda e: e[0])

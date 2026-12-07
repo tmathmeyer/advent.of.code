@@ -1,4 +1,4 @@
-from lib import af
+from lib import inputs
 
 
 def combine(aa, bb):
@@ -25,7 +25,7 @@ def split(s, n):
 
 tl = 0
 longline = ''
-for line in af.lines():
+for line in inputs.lines():
   longline += line
   for i in range(1, len(line)+1):
     if v := collapse(split(line, i), i):

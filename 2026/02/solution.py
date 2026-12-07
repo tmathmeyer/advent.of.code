@@ -1,9 +1,9 @@
-from lib import af
+from lib import inputs
 import math
 
 
 cm = {i:c for (c,i) in enumerate('roygbv')}
-for line in af.lines():
+for line in inputs.lines():
   i = 'r'
   s = 0
   cn = {i:0 for i in 'roygbv'}

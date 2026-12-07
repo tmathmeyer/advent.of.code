@@ -1,4 +1,4 @@
-from lib import af
+from lib import inputs
 
 
 def getcmd(cmd):
@@ -16,7 +16,7 @@ def getcmd(cmd):
   return lambda i: i * 10 + int(cmd)
 
 
-ps = next(af.lines())
+ps = next(inputs.lines())
 cmds = {x[1:-1]:getcmd(x[1:-1]) for x in ps.split(' ')}
 
 numz = set()

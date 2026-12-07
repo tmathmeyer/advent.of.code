@@ -1,4 +1,4 @@
-from lib import af
+from lib import inputs
 
 def en_rc(i, j, s, r):
   return (i+r, j+s), (i+r+s, j+s-r), (i+s, j-r)
@@ -13,7 +13,7 @@ def air(gs, sq):
         return False
   return True
 
-g = af.grid()
+g = inputs.grid()
 ac = 0
 nc = 0
 gs = len(g)

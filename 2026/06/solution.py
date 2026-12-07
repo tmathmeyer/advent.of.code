@@ -1,4 +1,4 @@
-from lib import af
+from lib import inputs
 
 grd = {}
 
@@ -10,7 +10,7 @@ def link(a, b):
   grd[a].add(b)
   grd[b].add(a)
 
-for l in af.lines():
+for l in inputs.lines():
   s,es = l.split('-')
   for e in es.split(','):
     link(int(e), int(s))

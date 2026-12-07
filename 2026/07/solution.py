@@ -1,6 +1,6 @@
 
 
-from lib import af
+from lib import inputs
 
 
 class Rat:
@@ -211,20 +211,10 @@ def solve(sys, var):
 
 
 syseq = SysEq()
-for line in af.lines():
+for line in inputs.lines():
   parse_line(syseq, line)
-
-print(solve(syseq, 'X'))
-
+solve(syseq, 'X')
 
 
-
-
-
-'''
-syseq.addEquation([("x", Rat(2)), ("y", Rat(1))], Rat(5))  # 2x + y = 5
-syseq.addEquation([("x", Rat(1)), ("y", Rat(-1))], Rat(1)) # x - y = 1
-print(syseq.value("x")) # Rat(2, 1)
-'''
 
 
