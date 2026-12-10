@@ -2,6 +2,7 @@
 import inspect
 import pathlib
 import sys
+from lib.grid import Grid
 
 
 def sf(predicate):
@@ -32,7 +33,7 @@ def lines():
 
 
 def grid():
-  return [list(l) for l in lines()]
+  return Grid([list(l) for l in lines()])
 
 
 def pg(g):
