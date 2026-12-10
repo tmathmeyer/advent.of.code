@@ -3,7 +3,7 @@ class Grid[T]:
   content: list[list[T]]
 
   def __init__(self, c):
-    self.content = c
+    self.content = [[e for e in r] for r in c]
 
   def __getitem__(self, x:complex) -> T:
     return self.content[int(x.real)][int(x.imag)]
