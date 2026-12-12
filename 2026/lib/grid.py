@@ -1,3 +1,6 @@
+import collections
+import heapq
+
 
 class Grid[T]:
   content: list[list[T]]
@@ -21,6 +24,12 @@ class Grid[T]:
     if type(o) is not Grid:
       return False
     return str(o) == str(self)
+
+  def width(self):
+    return len(self.content[0])
+
+  def height(self):
+    return len(self.content)
 
   def size(self):
     return len(self.content) * len(self.content[0])
@@ -118,3 +127,34 @@ class Grid[T]:
             pending.append((arbl, distance+1))
             visited.add(arbl)
             yield (arbl, distance+1)
+
+
+class JitGrid(collections.defaultdict):
+  def __init__(self, fn):
+    super().__init__()
+    self.fn = fn
+
+  def __missing__(self, key):
+    val = list(self.fn(key))
+    self[key] = val
+    return val
+
+  def explore(self, start:complex) -> [complex,int]:
+    # gives pars of (coord, dist-from-start-to-coord)
+    seen = set()
+    queue = [(0, (start.real, start.imag))]
+
+    while len(queue) > 0:
+      dist, current = heapq.heappop(queue)
+      value = complex(*current)
+      if value in seen:
+        continue
+      seen.add(value)
+      if value != start:
+        yield value,dist
+      for neighbor,away in self[value]:
+        nei_key = (neighbor.real, neighbor.imag)
+        if nei_key in seen:
+          continue
+        heapq.heappush(queue, (dist+away, nei_key))
+
